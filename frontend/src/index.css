@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-[#0B0F19] text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-primary/50 selection:text-white;
+  }
+
+  /* Custom premium scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-[#0B0F19];
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-800 rounded-full hover:bg-slate-700 transition-colors;
+  }
+}
+
+@layer components {
+  /* Premium Glassmorphism Container */
+  .glass-card {
+    @apply bg-slate-900/50 backdrop-blur-xl border border-slate-800/80 shadow-glass rounded-2xl transition-all duration-300;
+  }
+  
+  .glass-card-interactive {
+    @apply glass-card hover:bg-slate-900/70 hover:border-slate-700/80 hover:shadow-premium transform hover:-translate-y-1;
+  }
+  
+  /* Text gradient effects */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-light via-secondary-light to-accent-light;
+  }
+
+  .text-gradient-accent {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-light to-primary-light;
+  }
+
+  /* Interactive Premium Buttons */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 px-6 py-3.5 font-semibold text-white bg-gradient-to-r from-primary to-secondary rounded-xl hover:from-primary-light hover:to-secondary-light shadow-premium hover:shadow-premium-hover transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-[#0B0F19] disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 font-semibold text-slate-300 bg-slate-900/80 hover:bg-slate-800/80 border border-slate-800 hover:border-slate-700 rounded-xl hover:text-white transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-slate-700 focus:ring-offset-2 focus:ring-offset-[#0B0F19];
+  }
+
+  /* Accessible focus rings */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0F19];
+  }
+
+  /* Decorative Background Glows */
+  .bg-glow-primary {
+    @apply absolute w-72 h-72 rounded-full bg-primary/10 blur-[100px] pointer-events-none;
+  }
+
+  .bg-glow-secondary {
+    @apply absolute w-72 h-72 rounded-full bg-secondary/10 blur-[100px] pointer-events-none;
+  }
+
+  .bg-glow-accent {
+    @apply absolute w-72 h-72 rounded-full bg-accent/10 blur-[100px] pointer-events-none;
+  }
+}
